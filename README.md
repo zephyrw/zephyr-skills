@@ -142,3 +142,7 @@ zephyr-skills/
 - **编写技术方案、产品规划或重构计划时**：同时启用 `human-readable-plans` 与 `concise-complete-writing`，产出的方案不仅从背景到验收脉络清晰、适合直接转发给团队评审，而且行文干净利落、毫无废话。
 - **日常开发、排查问题与同步进度时**：将 `concise-complete-writing` 作为常驻规范，让每一次回复都结论先行、事实与推断界限分明。
 - **构思中短篇小说时**：使用 `plan-fiction`，避开常见套路，从一句真正出乎意料且让你有写作冲动的核心事件出发，在单问互动中打磨出严密的因果链与故事大纲。
+
+---
+
+Copyright © 2026 Zephyr. All rights reserved. For personal viewing only; commercial use, redistribution, or derivative translations are not permitted without prior written permission.
