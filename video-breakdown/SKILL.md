@@ -1,7 +1,7 @@
 ---
 name: video-breakdown
 description: >-
-  跨平台（macOS + Windows）导演级视频拉片带学 Skill（同源产出“点播导学网页 + Remotion 精制拉片教学视频”双版本）。接收在线视频链接（YouTube、B站/Bilibili、抖音、快手、小红书、微博、X/Twitter、Instagram、TikTok 等）或本地视频文件，在后台静默完成原片获取、镜头/转场/台词时间轴定位，像一位温和清晰的专业导演老师一样精选原片高光片段，从故事结构、画面实现、配音留白、剪辑转场逻辑到实战抄作业方法进行深入浅出的拉片讲解——讲到哪段好就先播放那段原片，并在拆解时随旁白逐拍切换对应原片镜头与极简重点词（严禁堆砌文字墙），同步输出逻辑一致的【交互式点播导学网页 lesson.html】与【知性女声配音 + Remotion 渲染的拉片教学视频 lesson.mp4】。当用户提出“拉片”、“帮我拉个片”、“拆解这个视频”、“分析/学习这条视频怎么拍的”、“讲讲这个视频的故事结构/镜头/配音/转场/剪辑”、“video breakdown”、“shot breakdown”或给出视频要求拆解学习制作思路时，必须触发本 Skill。
+  跨平台（macOS + Windows）导演级视频拉片带学 Skill（同源产出“点播导学网页 + 精制拉片教学视频”双版本）。接收在线视频链接（YouTube、B站/Bilibili、抖音、快手、小红书、微博、X/Twitter、Instagram、TikTok 等）或本地视频文件，在后台静默完成原片获取、镜头/转场/台词时间轴定位，像一位温和清晰的专业导演老师一样精选原片高光片段，从故事结构、画面实现、配音留白、剪辑转场逻辑到实战抄作业方法进行深入浅出的拉片讲解——讲到哪段好就先播放那段原片，并在拆解时随旁白逐拍切换对应原片镜头与极简重点词（严禁堆砌文字墙），同步输出逻辑一致的【交互式点播导学网页 lesson.html】与【知性女声配音的拉片教学视频 lesson.mp4】。当用户提出“拉片”、“帮我拉个片”、“拆解这个视频”、“分析/学习这条视频怎么拍的”、“讲讲这个视频的故事结构/镜头/配音/转场/剪辑”、“video breakdown”、“shot breakdown”或给出视频要求拆解学习制作思路时，必须触发本 Skill。
 ---
 
 # Video Breakdown（导演一对一拉片带学：互动网页 + 随讲随切教学视频双端课）
@@ -62,7 +62,7 @@ python "<SKILL_DIR>/scripts/prepare_lesson_media.py" "<video_path>" --work-dir "
 
 自动为每个 `beat` 切出对应的原片动态片段 / `0.5x` 慢放片段，并默认调用微软 Edge TTS 知性女声（`zh-CN-XiaoxiaoNeural`，可通过 `--voice` 切换）生成逐拍语音与单行字幕时间轴 `timeline_manifest.json`。若用户指定其他语音生成模型或浏览器端配音（如 Seed Audio 1.5、即梦等），按相同文件名替换 `<work_dir>/lesson_media/audio/*.mp3` 并按实测音频时长更新 `<work_dir>/lesson_media/timeline_manifest.json` 即可。
 
-### Step 5：同源生成【Remotion 随讲随切教学视频】+【交互式点播导学网页】
+### Step 5：同源生成【随讲随切拉片教学视频】+【交互式点播导学网页】
 
 ```bash
 # 5.1 渲染 1080p 随讲随切拉片教学视频 -> <work_dir>/lesson.mp4
