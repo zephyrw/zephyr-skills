@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>{{TITLE}} · 导演拉片带学课</title>
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --surface2:#efeae0; --ink:#1c1a16; --muted:#635c4e; --line:#e2dacb;
+  --accent:#0f766e; --accent-soft:rgba(15,118,110,.1); --amber:#b45309; --amber-soft:rgba(245,158,11,.13); --danger:#b42318; --danger-soft:rgba(180,35,24,.08);
+  --radius:18px; --shadow:0 10px 30px rgba(28,26,22,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12100d; --surface:#1b1914; --surface2:#25211a; --ink:#f5f2eb; --muted:#a8a29e; --line:#332e24;
+    --accent:#2dd4bf; --accent-soft:rgba(45,212,191,.13); --amber:#fbbf24; --amber-soft:rgba(251,191,36,.14); --danger:#fca5a5; --danger-soft:rgba(248,113,113,.12);
+    --shadow:0 14px 36px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.78;font-size:16px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px 90px}
+h1,h2,h3{line-height:1.32;margin:0}
+p{margin:0 0 12px}
+.small{font-size:13.5px;color:var(--muted)}
+
+.hero{padding:44px 0 30px;border-bottom:1px solid var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--amber-soft);color:var(--amber);font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:34px;font-weight:800;margin-bottom:14px}
+.hero-hook{font-size:19px;font-weight:600;background:var(--surface);border-left:5px solid var(--accent);padding:16px 22px;border-radius:0 14px 14px 0;box-shadow:var(--shadow);margin-bottom:22px}
+.steals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.steal-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.steal-num{display:inline-block;font-weight:800;font-size:13px;color:var(--amber);background:var(--amber-soft);padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.steal-card p{margin:0;font-weight:600;font-size:15.5px}
+
+nav.toc{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:11px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
+nav.toc a:hover{border-color:var(--accent)}
+
+.lesson-unit{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.unit-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.unit-badge{background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px}
+.unit-title{font-size:23px;font-weight:800}
+
+.unit-body{display:grid;grid-template-columns:460px 1fr;gap:28px;align-items:start}
+.player-col{position:sticky;top:70px}
+.video-frame{background:#090908;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.video-frame video{width:100%;max-height:460px;display:block;background:#000}
+.player-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer;transition:transform .1s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme: dark){ .btn.primary{color:#06221f} }
+.focus-note{margin-top:10px;background:var(--amber-soft);border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+
+.teach-col{display:flex;flex-direction:column;gap:14px}
+.cue-box{background:var(--surface2);border-radius:12px;padding:12px 16px;font-size:15px;font-weight:600}
+.teacher-prose{font-size:16px;line-height:1.85}
+.points-list{list-style:none;padding:0;margin:4px 0;display:flex;flex-direction:column;gap:10px}
+.points-list li{background:var(--surface2);border-radius:12px;padding:12px 16px;font-weight:600;font-size:15px}
+.takeaway-box{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:13px 18px;font-size:15px;font-weight:600}
+
+.outro-sec{margin-top:42px;background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.outro-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;margin-top:18px}
+.outro-card{background:var(--surface2);border-radius:14px;padding:18px}
+.outro-card h3{font-size:17px;margin-bottom:10px}
+.outro-card ul{margin:0;padding-left:18px}
+.outro-card li{margin:6px 0;font-size:15px}
+
+details.appendix{margin-top:36px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 20px}
+details.appendix summary{cursor:pointer;font-weight:700;color:var(--muted);font-size:14px}
+table.idx-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+table.idx-table th,table.idx-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+
+@media (max-width:920px){
+  .steals-grid,.unit-body,.outro-grid{grid-template-columns:1fr}
+  .player-col{position:static}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+{{BODY_HTML}}
+</div>
+<script>
+function playClipWithRate(vidId, rate, slowSrc, rawSrc){
+  var v = document.getElementById(vidId);
+  if(!v) return;
+  if(rate < 1 && slowSrc){
+    if(v.getAttribute('data-cur') !== 'slow'){
+      v.src = slowSrc;
+      v.setAttribute('data-cur', 'slow');
+    }
+    v.playbackRate = 1.0;
+  } else {
+    if(rawSrc && v.getAttribute('data-cur') === 'slow'){
+      v.src = rawSrc;
+      v.setAttribute('data-cur', 'raw');
+    }
+    v.playbackRate = rate;
+  }
+  v.currentTime = 0;
+  v.play();
+}
+</script>
+</body>
+</html>

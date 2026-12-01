@@ -1,0 +1,20 @@
+{
+  "name": "video-breakdown-remotion-lesson",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion micro-course template for video-breakdown skill",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render BreakdownLesson"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.286",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

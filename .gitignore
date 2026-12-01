@@ -15,3 +15,8 @@
 *.tmp
 *.bak
 *.log
+
+# Python & Node runtime caches
+__pycache__/
+*.py[cod]
+node_modules/
